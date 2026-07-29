@@ -23,7 +23,7 @@ jobs:
       - name: Authenticate to AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: ${{secrets.AWS_IAM_ROLE}}
+          role-to-assume: arn:aws:iam::381492205660:role/github-role
           aws-region: ap-south-1
 
       - uses: hashicorp/setup-terraform@v3
