@@ -8,7 +8,6 @@ on:
     paths: ["terraform/**"]
 
 permissions:
-  id-token: write # request the OIDC token
   contents: read
 
 jobs:
@@ -23,7 +22,8 @@ jobs:
       - name: Authenticate to AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: arn:aws:iam::381492205660:role/github-role
+          aws_access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
 
       - uses: hashicorp/setup-terraform@v3
