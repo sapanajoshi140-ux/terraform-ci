@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ["terraform/**"]
   push:
-    branches: [test]
+    branches: [main]
     paths: ["terraform/**"]
 
 permissions:
