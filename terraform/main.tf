@@ -8,8 +8,7 @@ terraform {
     }
   }
 
-  # Remote state in S3 — reuse the state bucket from Week 3, Day 21.
-  # A GitHub runner is ephemeral, so CI-run Terraform MUST use a remote backend.
+ 
   backend "s3" {
     bucket       = "golive-tf-state-sapanajoshi" # the state bucket you created
     key          = "ci-demo/terraform.tfstate"
