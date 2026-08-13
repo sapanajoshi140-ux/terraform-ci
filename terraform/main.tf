@@ -10,7 +10,7 @@ terraform {
 
  
   backend "s3" {
-    bucket       = "golive-tf-state-sapanajoshi" # the state bucket you created
+    bucket       = "golive-tf-state-sapanajoshi" 
     key          = "ci-demo/terraform.tfstate"
     region       = "ap-south-1"
     encrypt      = true
@@ -33,7 +33,6 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-# Intentionally trivial infra — the focus is the pipeline, not the resource.
 resource "aws_instance" "demo" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.micro"
