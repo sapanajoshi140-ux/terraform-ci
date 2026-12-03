@@ -8,9 +8,12 @@ terraform {
     }
   }
 
- 
+
+
+  # A GitHub runner is ephemeral, so CI-run Terraform MUST use a remote backend.
+
   backend "s3" {
-    bucket       = "golive-tf-state-sapanajoshi" 
+    bucket       = "golive-tf-state-sapanajoshi"
     key          = "ci-demo/terraform.tfstate"
     region       = "ap-south-1"
     encrypt      = true
@@ -50,3 +53,6 @@ output "instance_id" {
 output "public_ip" {
   value = aws_instance.demo.public_ip
 }
+
+
+
